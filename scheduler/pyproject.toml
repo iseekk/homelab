@@ -22,11 +22,11 @@ packages = ["src/scheduler"]
 [dependency-groups]
 dev = [
     "freezegun==1.5.5",
-    "mypy==2.4.1",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-mock==3.17.0",
     "ruff==0.17.6",
+    "ty==1.0.0",
 ]
 
 [tool.ruff]
@@ -64,15 +64,11 @@ indent-style = "space"
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 
-[tool.mypy]
-python_version = "3.14"
-strict = true
-warn_return_any = true
-warn_unused_configs = true
-warn_unused_ignores = true
-no_implicit_reexport = true
-show_error_codes = true
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
 
-[[tool.mypy.overrides]]
-module = ["boto3.*", "botocore.*", "py7zr.*", "schedule.*"]
-ignore_missing_imports = true
+[tool.ty.analysis]
+respect-type-ignore-comments = false

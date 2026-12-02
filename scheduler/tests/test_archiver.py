@@ -25,7 +25,7 @@ def make_config(tmp_path: Path, **overrides: object) -> Config:
         "local_backup_dir": tmp_path / "backups",
     }
     fields.update(overrides)
-    return Config.model_construct(**fields)  # type: ignore[arg-type]
+    return Config.model_construct(**fields)  # ty: ignore[invalid-argument-type]
 
 
 def make_archiver(tmp_path: Path, **config_overrides: object) -> VaultwardenArchiver:

@@ -25,13 +25,13 @@ cd scheduler
 uv sync --frozen
 uv run --frozen ruff format --check
 uv run --frozen ruff check
-uv run --frozen mypy .
+uv run --frozen ty check
 uv run --frozen pytest -s -vv --cov=src --cov-report=term-missing tests
 ```
 
 After dependency changes: update `uv.lock` (`uv lock`); the Dockerfile must still build with `--locked`.
 
-Style: Ruff (line-length 120, D1 docstrings ignored), mypy `strict`. Match existing patterns (Protocols in `backends/*/base.py`, factories in `main.py`).
+Style: Ruff (line-length 120, D1 docstrings ignored), ty with `dynamic-function-decorator-return`, `missing-type-argument`, and `unsound-return` as errors and `possibly-unresolved-reference` as a warning. Match existing patterns (Protocols in `backends/*/base.py`, factories in `main.py`).
 
 ## Scheduler changes — scope
 

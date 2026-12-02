@@ -1,3 +1,4 @@
+from typing import cast
 from unittest.mock import MagicMock
 from urllib.error import URLError
 
@@ -12,9 +13,12 @@ def mock_urlopen(mocker: MockerFixture) -> MagicMock:
     mock_response = mocker.MagicMock()
     mock_response.__enter__ = mocker.Mock(return_value=mock_response)
     mock_response.__exit__ = mocker.Mock(return_value=False)
-    return mocker.patch(
-        "scheduler.backends.monitoring.healthchecks.urlopen",
-        return_value=mock_response,
+    return cast(
+        MagicMock,
+        mocker.patch(
+            "scheduler.backends.monitoring.healthchecks.urlopen",
+            return_value=mock_response,
+        ),
     )
 
 
