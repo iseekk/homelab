@@ -59,7 +59,7 @@ def create_monitor(config: Config) -> Monitor:
 def schedule_backup_jobs() -> None:
     """Set up the backup jobs according to the configuration."""
     logger.info("Scheduling backup jobs...")
-    config = Config()  # type: ignore[call-arg]  # required fields are read from the environment
+    config = Config()
     storage = create_storage(config)
     monitor = create_monitor(config)
 

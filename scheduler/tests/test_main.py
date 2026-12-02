@@ -17,7 +17,7 @@ def make_config(**overrides: object) -> Config:
         "local_backup_dir": Path("/tmp/backups"),
     }
     fields.update(overrides)
-    return Config(**fields)  # type: ignore[arg-type]
+    return Config(**fields)  # ty: ignore[invalid-argument-type]
 
 
 @pytest.fixture
