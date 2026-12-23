@@ -15,7 +15,7 @@ This is how the directory structure should look in your main folder (e.g., on an
 ├── .env-example          # Environment variables template
 ├── README.md             # Project documentation
 ├── scheduler/            # Vaultwarden backup scheduler service (Docker image built locally)
-├── backups/              # Local backup destination (created automatically)
+├── backups/              # Local backup destination (create it manually, see deployment step 5)
 ├── ts-data/              # Tailscale state (prevents duplicate devices on restart)
 └── vw-data/              # Main Vaultwarden database (db.sqlite3) and keys
 ```

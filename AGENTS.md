@@ -52,7 +52,7 @@ Do not add dependencies for a few lines of code. Do not refactor docker-compose 
 
 - Never commit `.env`, Tailscale keys, archive passwords, AWS credentials, `vw-data/` dumps, or backups.
 - Do not log `SecretStr` values, passwords, or tokens.
-- Empty `ARCHIVE_PASSWORD` = unencrypted archive (only deliberately, per README).
+- `ARCHIVE_PASSWORD` is required (min. 14 characters); archives are always encrypted.
 - After first Vaultwarden signup: `SIGNUPS_ALLOWED=false` (on the Pi, not in the repo).
 
 ## Git
