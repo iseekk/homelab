@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'scheduler/**'
+      - 'docker-compose.yml'
       - '.github/workflows/ci.yml'
   push:
     branches: [master]
     paths:
       - 'scheduler/**'
+      - 'docker-compose.yml'
       - '.github/workflows/ci.yml'
 
 permissions:
@@ -16,7 +18,7 @@ permissions:
 
 jobs:
   scheduler:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm # same architecture as the Raspberry Pi
     defaults:
       run:
         working-directory: scheduler
@@ -41,3 +43,17 @@ jobs:
 
       - name: Test
         run: uv run --no-sync pytest -vv --tb=short --cov=src --cov-report=term-missing tests
+
+  docker:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+
+      - name: Build scheduler image
+        run: docker compose build scheduler
+
+      - name: Smoke test scheduler image
+        run: docker compose run --rm --no-deps scheduler python -c "import scheduler.main"
