@@ -33,6 +33,11 @@
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "GitHub Actions (minor, patch & digest)"
+    },
+    {
+      "description": "Stay on Python 3.14 for now",
+      "matchPackageNames": ["python"],
+      "allowedVersions": "<3.15"
     }
   ]
 }

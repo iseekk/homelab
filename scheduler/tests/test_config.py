@@ -36,3 +36,9 @@ def test_healthchecks_ping_url_empty_string_is_none() -> None:
     config = Config.model_validate({**VALID, "healthchecks_ping_url": ""})
 
     assert config.healthchecks_ping_url is None
+
+
+def test_empty_backup_times_env_falls_back_to_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("BACKUP_TIMES", "")
+
+    assert Config.model_validate(VALID).resolved_backup_times[0] == "00:15"
