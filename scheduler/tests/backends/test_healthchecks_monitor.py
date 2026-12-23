@@ -1,3 +1,4 @@
+from http.client import BadStatusLine, RemoteDisconnected
 from typing import cast
 from unittest.mock import MagicMock
 from urllib.error import URLError
@@ -58,11 +59,12 @@ def test_ping_retries_on_failure(mocker: MockerFixture) -> None:
     assert mock_urlopen.call_count == 3
 
 
-def test_ping_does_not_raise_on_failure(mocker: MockerFixture) -> None:
-    mocker.patch(
-        "scheduler.backends.monitoring.healthchecks.urlopen",
-        side_effect=URLError("network down"),
-    )
+@pytest.mark.parametrize(
+    "error",
+    [URLError("network down"), TimeoutError("timed out"), RemoteDisconnected("closed"), BadStatusLine("garbage")],
+)
+def test_ping_does_not_raise_on_failure(mocker: MockerFixture, error: Exception) -> None:
+    mocker.patch("scheduler.backends.monitoring.healthchecks.urlopen", side_effect=error)
 
     monitor = HealthchecksMonitor("https://hc-ping.com/uuid")
     monitor.fail()

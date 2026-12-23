@@ -1,5 +1,5 @@
 import logging
-from urllib.error import URLError
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 
 from scheduler.backends.monitoring.base import Monitor
@@ -37,7 +37,7 @@ class HealthchecksMonitor(Monitor):
             try:
                 with urlopen(Request(url, method="GET"), timeout=self._timeout):
                     return
-            except (URLError, ValueError) as exc:
+            except (OSError, HTTPException, ValueError) as exc:
                 if attempt == self._max_retries:
                     logger.warning("Healthchecks ping failed after %d attempts: %s", attempt, exc)
                 else:
