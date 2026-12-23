@@ -2,7 +2,7 @@
 
 Private Raspberry Pi (ARM64) server: **Tailscale** + **Vaultwarden** (Tailnet only) + **scheduler** (Vaultwarden backups). Deployment and backup details: [README.md](README.md).
 
-Working philosophy (minimal diff, no speculation): `.cursor/rules/ponytail.mdc`, `.cursor/rules/karpathy-guidelines.mdc`.
+Working philosophy: minimal diff, no speculation.
 
 ## Repository layout
 
